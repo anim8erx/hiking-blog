@@ -4,287 +4,515 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Top 10 Hikes in Victoria, Australia</title>
+<title>Top 10 Hikes in Victoria</title>
+
+ 
+
+<style>
+
+    body {
+
+        font-family: 'Segoe UI', sans-serif;
+
+        margin: 0;
+
+        background: linear-gradient(120deg, #e0f7fa, #f1f8e9);
+
+        color: #333;
+
+    }
+
+ 
+
+    header {
+
+        text-align: center;
+
+        padding: 40px 20px;
+
+        background: linear-gradient(to right, #00695c, #43a047);
+
+        color: white;
+
+    }
+
+ 
+
+    h1 {
+
+        margin: 0;
+
+        font-size: 2.5em;
+
+    }
+
+ 
+
+    .container {
+
+        max-width: 1100px;
+
+        margin: auto;
+
+        padding: 20px;
+
+    }
+
+ 
+
+    .filters {
+
+        text-align: center;
+
+        margin-bottom: 20px;
+
+    }
+
+ 
+
+    .filters button {
+
+        margin: 5px;
+
+        padding: 10px 15px;
+
+        border: none;
+
+        border-radius: 20px;
+
+        cursor: pointer;
+
+        background: #43a047;
+
+        color: white;
+
+        transition: 0.3s;
+
+    }
+
+ 
+
+    .filters button:hover {
+
+        background: #2e7d32;
+
+    }
+
+ 
+
+    .grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+        gap: 20px;
+
+    }
+
+ 
+
+    .card {
+
+        background: white;
+
+        border-radius: 15px;
+
+        padding: 20px;
+
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+        transition: 0.3s;
+
+        position: relative;
+
+        overflow: hidden;
+
+    }
+
+ 
+
+    .card:hover {
+
+        transform: translateY(-8px);
+
+    }
+
+ 
+
+    .title {
+
+        font-weight: bold;
+
+        font-size: 1.2em;
+
+    }
+
+ 
+
+    .difficulty {
+
+        font-weight: bold;
+
+        margin-top: 5px;
+
+    }
+
+ 
+
+    .details {
+
+        display: none;
+
+        margin-top: 10px;
+
+    }
+
+ 
+
+    .card button {
+
+        margin-top: 10px;
+
+        padding: 6px 10px;
+
+        border: none;
+
+        background: #0288d1;
+
+        color: white;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+    }
+
+ 
+
+    footer {
+
+        text-align: center;
+
+        padding: 20px;
+
+        font-size: 0.9em;
+
+    }
+
+</style>
+
+ 
+
+<script>
+
+function toggleDetails(id) {
+
+    const el = document.getElementById(id);
+
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+
+}
+
+ 
+
+function filterCards(type) {
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        if (type === "all" || card.dataset.type === type) {
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
 
 </head>
+
+ 
 
 <body>
 
  
 
-<h1>🌄 Top 10 Hikes in Victoria, Australia (Ultimate Blog Guide)</h1>
+<header>
+
+    <h1>🌄 Top 10 Hikes in Victoria</h1>
+
+    <p>Explore the best hikes just outside Melbourne</p>
+
+</header>
 
  
 
-<p>If you’re based in Melbourne, you’re lucky—some of Australia’s best hikes are right at your doorstep. From rugged mountain ridges to coastal cliff walks, Victoria offers incredible variety for every kind of adventurer.</p>
+<div class="container">
 
  
 
-<p>Here’s a carefully ranked list of the Top 10 hikes in Victoria, complete with terrain, distance, timing, difficulty ratings, and sources.</p>
+<div class="filters">
+
+    <button onclick="filterCards('all')">All</button>
+
+    <button onclick="filterCards('coastal')">🌊 Coastal</button>
+
+    <button onclick="filterCards('alpine')">⛰️ Alpine</button>
+
+    <button onclick="filterCards('rocky')">🪨 Rocky</button>
+
+    <button onclick="filterCards('short')">🌿 Short</button>
+
+</div>
 
  
 
-<h2>🏆 1. Great Ocean Walk (Apollo Bay → Twelve Apostles)</h2>
-
-<p><strong>Why #1?</strong> Victoria’s most iconic multi-day coastal trek.</p>
-
-<ul>
-
-    <li><strong>Terrain:</strong> Coastal cliffs, beaches, rainforest, river crossings</li>
-
-    <li><strong>Distance:</strong> ~104 km [brookebeyond.com]</li>
-
-    <li><strong>Estimated Time:</strong> 7–8 days [parks.vic.gov.au]</li>
-
-    <li><strong>Difficulty:</strong> 9/10</li>
-
-    <li><strong>Highlights:</strong> Remote beaches, koalas, dramatic ocean views</li>
-
-    <li><strong>Source:</strong> Great Ocean Walk overview</li>
-
-</ul>
+<div class="grid">
 
  
 
-<h2>🥈 2. Mount Bogong Summit Trail (Alpine National Park)</h2>
+<div class="card" data-type="coastal">
 
-<p>Victoria’s highest peak (1,986m).</p>
+    <div class="title">🏆 Great Ocean Walk</div>
 
-<ul>
+    <div class="difficulty">Difficulty: 9/10</div>
 
-    <li><strong>Terrain:</strong> Alpine ridges, gravel paths, exposed slopes</li>
+    <button onclick="toggleDetails('d1')">View Details</button>
 
-    <li><strong>Distance:</strong> ~18 km loop [australiatravelhub.com]</li>
+    <div class="details" id="d1">
 
-    <li><strong>Estimated Time:</strong> 7–8 hours [australiatravelhub.com]</li>
+        <p>Distance: 104 km</p>
 
-    <li><strong>Difficulty:</strong> 10/10</li>
+        <p>Time: 7–8 days</p>
 
-    <li><strong>Highlights:</strong> Snow gum forests, alpine views</li>
+        <p>Terrain: Cliffs, beaches, rainforest</p>
 
-    <li><strong>Source:</strong> Mount Bogong details</li>
+        <p>Highlights: Ocean views, wildlife</p>
 
-</ul>
+    </div>
 
- 
-
-<h2>🥉 3. Grampians Peaks Trail (Gariwerd)</h2>
-
-<p>World-class long-distance hike.</p>
-
-<ul>
-
-    <li><strong>Terrain:</strong> Rocky ridgelines, waterfalls, bushland</li>
-
-    <li><strong>Distance:</strong> 160 km [parks.vic.gov.au]</li>
-
-    <li><strong>Estimated Time:</strong> ~13 days [australiatravelhub.com]</li>
-
-    <li><strong>Difficulty:</strong> 9/10</li>
-
-    <li><strong>Highlights:</strong> Indigenous heritage + dramatic cliffs</li>
-
-    <li><strong>Source:</strong> Grampians Peaks Trail info</li>
-
-</ul>
+</div>
 
  
 
-<h2>4. Cathedral Range Northern Circuit</h2>
+<div class="card" data-type="alpine">
 
-<p>Epic ridge walk near Melbourne.</p>
+    <div class="title">🥈 Mount Bogong</div>
 
-<ul>
+    <div class="difficulty">Difficulty: 10/10</div>
 
-    <li><strong>Terrain:</strong> Rocky scrambles, steep ridges</li>
+    <button onclick="toggleDetails('d2')">View Details</button>
 
-    <li><strong>Distance:</strong> ~12 km [visitvictoria.com]</li>
+    <div class="details" id="d2">
 
-    <li><strong>Estimated Time:</strong> ~6 hours [visitvictoria.com]</li>
+        <p>Distance: 18 km</p>
 
-    <li><strong>Difficulty:</strong> 8/10</li>
+        <p>Time: 7–8 hours</p>
 
-    <li><strong>Highlights:</strong> Exposed ridge-line views</li>
+        <p>Terrain: Alpine ridges</p>
 
-    <li><strong>Source:</strong> Cathedral Range hike</li>
+        <p>Highlights: Victoria’s highest peak</p>
 
-</ul>
+    </div>
 
- 
-
-<h2>5. Mount Feathertop (Razorback Trail)</h2>
-
-<p>One of the most scenic alpine hikes.</p>
-
-<ul>
-
-    <li><strong>Terrain:</strong> Narrow ridges, alpine grasslands</li>
-
-    <li><strong>Distance:</strong> ~22 km [visitvictoria.com]</li>
-
-    <li><strong>Estimated Time:</strong> 7–8 hours [visitvictoria.com]</li>
-
-    <li><strong>Difficulty:</strong> 9/10</li>
-
-    <li><strong>Highlights:</strong> Razorback ridge views</li>
-
-    <li><strong>Source:</strong> Mount Feathertop hike</li>
-
-</ul>
+</div>
 
  
 
-<h2>6. Mount Rosea (Grampians)</h2>
+<div class="card" data-type="rocky">
 
-<p>A tough but rewarding climb.</p>
+    <div class="title">🥉 Grampians Peaks Trail</div>
 
-<ul>
+    <div class="difficulty">Difficulty: 9/10</div>
 
-    <li><strong>Terrain:</strong> Forest tracks, rock scrambling, sandstone outcrops</li>
+    <button onclick="toggleDetails('d3')">View Details</button>
 
-    <li><strong>Distance:</strong> ~12 km [visitvictoria.com]</li>
+    <div class="details" id="d3">
 
-    <li><strong>Estimated Time:</strong> 4–5 hours [visitvictoria.com]</li>
+        <p>Distance: 160 km</p>
 
-    <li><strong>Difficulty:</strong> 7/10</li>
+        <p>Time: 13 days</p>
 
-    <li><strong>Highlights:</strong> “Gate of the East Wind” rock formation</li>
+        <p>Terrain: Rocky ridges</p>
 
-    <li><strong>Source:</strong> Mount Rosea details</li>
+        <p>Highlights: Indigenous heritage</p>
 
-</ul>
+    </div>
 
- 
-
-<h2>7. The Pinnacle Walk (Grampians)</h2>
-
-<p>The classic Grampians viewpoint hike.</p>
-
-<ul>
-
-    <li><strong>Terrain:</strong> Rocky steps, canyon-like formations, forest</li>
-
-    <li><strong>Distance:</strong> 4–8.5 km (route dependent) [trailhiking.com.au], [ytravelblog.com]</li>
-
-    <li><strong>Estimated Time:</strong> 1.5–5 hours [trailhiking.com.au], [ytravelblog.com]</li>
-
-    <li><strong>Difficulty:</strong> 6/10</li>
-
-    <li><strong>Highlights:</strong> Grand Canyon section + valley views</li>
-
-    <li><strong>Source:</strong> Pinnacle Walk guide</li>
-
-</ul>
+</div>
 
  
 
-<h2>8. Mount Oberon Summit Walk (Wilsons Promontory)</h2>
+<div class="card" data-type="rocky">
 
-<p>Best short summit hike with insane views.</p>
+    <div class="title">Cathedral Range</div>
 
-<ul>
+    <div class="difficulty">Difficulty: 8/10</div>
 
-    <li><strong>Terrain:</strong> Gravel track, steady incline, granite steps</li>
+    <button onclick="toggleDetails('d4')">View Details</button>
 
-    <li><strong>Distance:</strong> 6.8 km return [trailhiking.com.au]</li>
+    <div class="details" id="d4">
 
-    <li><strong>Estimated Time:</strong> ~2 hours [trailhiking.com.au]</li>
+        <p>Distance: 12 km</p>
 
-    <li><strong>Difficulty:</strong> 5/10</li>
+        <p>Time: 6 hours</p>
 
-    <li><strong>Highlights:</strong> 360° coastal views</li>
+        <p>Terrain: Ridge scrambling</p>
 
-    <li><strong>Source:</strong> Mt Oberon details</li>
+    </div>
 
-</ul>
-
- 
-
-<h2>9. Cape Woolamai Walk (Phillip Island)</h2>
-
-<p>Clifftop coastal beauty.</p>
-
-<ul>
-
-    <li><strong>Terrain:</strong> Beaches, cliffs, coastal tracks</li>
-
-    <li><strong>Distance:</strong> 4.5–6.6 km [visitvictoria.com]</li>
-
-    <li><strong>Estimated Time:</strong> 1.5–3 hours [visitvictoria.com]</li>
-
-    <li><strong>Difficulty:</strong> 4/10</li>
-
-    <li><strong>Highlights:</strong> Pinnacles rock formations</li>
-
-    <li><strong>Source:</strong> Cape Woolamai walk</li>
-
-</ul>
+</div>
 
  
 
-<h2>10. Flinders Peak Walk (You Yangs)</h2>
+<div class="card" data-type="alpine">
 
-<p>Quick but steep near Melbourne.</p>
+    <div class="title">Mount Feathertop</div>
 
-<ul>
+    <div class="difficulty">Difficulty: 9/10</div>
 
-    <li><strong>Terrain:</strong> Rocky pathways, steep incline</li>
+    <button onclick="toggleDetails('d5')">View Details</button>
 
-    <li><strong>Distance:</strong> 3.2 km [timeout.com]</li>
+    <div class="details" id="d5">
 
-    <li><strong>Estimated Time:</strong> ~1 hour [timeout.com]</li>
+        <p>Distance: 22 km</p>
 
-    <li><strong>Difficulty:</strong> 5/10</li>
+        <p>Time: 8 hours</p>
 
-    <li><strong>Highlights:</strong> Panoramic plains views</li>
+        <p>Highlights: Razorback ridge</p>
 
-    <li><strong>Source:</strong> Flinders Peak walk</li>
+    </div>
 
-</ul>
-
- 
-
-<h2>🧭 Final Thoughts</h2>
-
-<p>Victoria is one of Australia’s most diverse hiking destinations:</p>
+</div>
 
  
 
-<ul>
+<div class="card" data-type="rocky">
 
-    <li>🌊 <strong>Coastal:</strong> Great Ocean Walk, Cape Woolamai</li>
+    <div class="title">Mount Rosea</div>
 
-    <li>⛰️ <strong>Alpine:</strong> Mount Bogong, Feathertop</li>
+    <div class="difficulty">Difficulty: 7/10</div>
 
-    <li>🪨 <strong>Rocky wilderness:</strong> Grampians, Cathedral Range</li>
+    <button onclick="toggleDetails('d6')">View Details</button>
 
-    <li>🌿 <strong>Quick escapes from Melbourne:</strong> You Yangs, Wilsons Prom</li>
+    <div class="details" id="d6">
 
-</ul>
+        <p>Distance: 12 km</p>
+
+        <p>Time: 5 hours</p>
+
+        <p>Highlights: Rock formations</p>
+
+    </div>
+
+</div>
 
  
 
-<p>Whether you're planning weekend getaways or bucket-list adventures, this list covers it all.</p>
+<div class="card" data-type="rocky">
+
+    <div class="title">Pinnacle Walk</div>
+
+    <div class="difficulty">Difficulty: 6/10</div>
+
+    <button onclick="toggleDetails('d7')">View Details</button>
+
+    <div class="details" id="d7">
+
+        <p>Distance: 4–8 km</p>
+
+        <p>Time: 2–5 hours</p>
+
+    </div>
+
+</div>
 
  
 
-<h2>📚 Sources</h2>
+<div class="card" data-type="short">
 
-<ul>
+    <div class="title">Mount Oberon</div>
 
-    <li>Visit Victoria hiking guide [visitvictoria.com]</li>
+    <div class="difficulty">Difficulty: 5/10</div>
 
-    <li>Parks Victoria hiking pages [parks.vic.gov.au]</li>
+    <button onclick="toggleDetails('d8')">View Details</button>
 
-    <li>Australia Travel Hub &amp; trail guides [australiatravelhub.com]</li>
+    <div class="details" id="d8">
 
-    <li>Trail Hiking Australia &amp; Time Out Melbourne [trailhiking.com.au], [timeout.com]</li>
+        <p>Distance: 6.8 km</p>
 
-</ul>
+        <p>Time: 2 hours</p>
+
+    </div>
+
+</div>
+
+ 
+
+<div class="card" data-type="coastal">
+
+    <div class="title">Cape Woolamai</div>
+
+    <div class="difficulty">Difficulty: 4/10</div>
+
+    <button onclick="toggleDetails('d9')">View Details</button>
+
+    <div class="details" id="d9">
+
+        <p>Distance: 6 km</p>
+
+        <p>Time: 2 hours</p>
+
+    </div>
+
+</div>
+
+ 
+
+<div class="card" data-type="short">
+
+    <div class="title">Flinders Peak</div>
+
+    <div class="difficulty">Difficulty: 5/10</div>
+
+    <button onclick="toggleDetails('d10')">View Details</button>
+
+    <div class="details" id="d10">
+
+        <p>Distance: 3.2 km</p>
+
+        <p>Time: 1 hour</p>
+
+    </div>
+
+</div>
+
+ 
+
+</div>
+
+</div>
+
+ 
+
+<footer>
+
+    <p>© 2026 Victoria Hiking Guide | Built for adventure 🌿</p>
+
+</footer>
 
  
 
